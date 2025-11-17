@@ -1,0 +1,9 @@
+# Ignore dataset folders
+classification_dataset/
+object_detection_dataset/
+inference_output/
+runs/
+
+
+# Ignore model files
+best_classification_model.h5

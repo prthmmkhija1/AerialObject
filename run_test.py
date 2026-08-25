@@ -1,14 +1,18 @@
-import os
 import glob
+import os
+
 from ultralytics import YOLO
 
-model_path = os.path.join('runs', 'detect', 'yolo_bird_drone_run7', 'weights', 'best.pt')
+from common import find_detection_weights
 
-if not os.path.exists(model_path):
-    print(f"Error: Could not find model at {model_path}")
-    print("Please check the 'name=' parameter in your train_detection.py script")
-    print("and make sure the 'runs/detect/<name>' folder matches.")
-    exit()
+# Was hardcoded to 'yolo_bird_drone_run7', a run number that only existed on the
+# original author's machine, so this script failed on every fresh clone.
+model_path = find_detection_weights()
+
+if model_path is None:
+    print("Error: no trained detection weights found under runs/detect/")
+    print("Run 'python train_detection.py' first.")
+    raise SystemExit(1)
 
 print(f"Loading model from: {model_path}")
 model = YOLO(model_path)
@@ -22,19 +26,17 @@ image_paths = glob.glob(os.path.join(test_images_dir, '*.jpg')) + \
 
 if not image_paths:
     print(f"Error: No images found in {test_images_dir}")
-    exit()
+    raise SystemExit(1)
 
 print(f"Found {len(image_paths)} images to process...")
 
 for image_path in image_paths:
-    results = model(image_path)
-    
+    results = model(image_path, verbose=False)
+
     original_filename = os.path.basename(image_path)
     save_path = os.path.join(output_dir, f"result_{original_filename}")
-    
-    results[0].save(filename=save_path)
-    
-    print(f"Saved prediction for {original_filename} to {save_path}")
 
-print("--- All test inferences complete! ---")
+    results[0].save(filename=save_path)
+
+print(f"--- All {len(image_paths)} test inferences complete! ---")
 print(f"Check your '{output_dir}' folder for all the result images.")

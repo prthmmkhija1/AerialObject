@@ -1,9 +1,36 @@
-# Ignore dataset folders
+# Datasets
+# Lowercase 'dataset' below would NOT match the actual object_detection_Dataset/
+# folder on case-sensitive filesystems (Linux, macOS), so both spellings are
+# listed rather than relying on Windows being case-insensitive.
 classification_dataset/
 object_detection_dataset/
+object_detection_Dataset/
 inference_output/
 runs/
 
+# Dataset archives and download scratch files
+*.zip
+det_list.json
+det_train.json
+det_list.err
+data.resolved.yaml
 
-# Ignore model files
+# Virtual environment (56,000+ files would otherwise be staged by `git add -A`)
+venv/
+.venv/
+
+# Local tool session state, not project content
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Model files
 best_classification_model.h5
+*.pt
+!yolov8n.pt
+
+# Training artefacts
+confusion_matrix.png
+training_curves.png
